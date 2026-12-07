@@ -1,8 +1,17 @@
 #pragma once
 
+//intro, help and general messages
 #define T_INTRO \
-    "Welcome to the world of X.\n" \
-    "This is completely not a placeholder text"
+    "Welcome to the world of Gravity optional.\n" \
+    "You wake up to a sharp headache and the sound of a siren.\n" \
+    "You are lying on the cold metal floor of the Main Corridor.\n" \
+    "You remember only a blinding flash, a deafening boom, and a shockwave that threw you across the entire
+section right before the emergency armored bulkheads slammed shut.\n" \
+    "From the speaker above the door, the damaged onboard computer crackles: "\
+    "\"Warning. Critical asteroid strike. Number of survivors on board: " \ 
+    "1. Artificial gravity generator damaged.\"\n" \ 
+    "You are left completely alone aboard the ship's wreck. Right next to you, the main gravity control 
+terminal is blinking, and the corridor branches out in all directions.\n"
 #define T_EXIT "Bye bye!"
 #define T_PROMPT "What do you do?"
 #define T_UNKNOWN_COMMAND "I don't understand."
