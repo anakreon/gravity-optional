@@ -11,7 +11,8 @@ enum Action {
     Restore,
     Quit,
     Unknown,
-    Unlock
+    Unlock,
+    UseTerminal
 };
 
 struct Command {
