@@ -1,7 +1,7 @@
 #pragma once
 
-// Vypíše ASCII obrázek ze souboru art/<name>.txt.
-// Například art_print("keycard") vypíše art/keycard.txt.
+
+// art_print("keycard") vypíše art/keycard.txt.
 void art_print(const char *name);
 
 // Přehraje animaci ze souboru art/<name>.txt.
