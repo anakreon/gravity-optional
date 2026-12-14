@@ -2,7 +2,6 @@
 
 //intro, help and general messages
 #define T_INTRO \
-    "Welcome to the world of Gravity optional.\n" \
     "You wake up to a sharp headache and the sound of a siren.\n" \
     "You are lying on the cold metal floor of the Main Corridor.\n" \
     "You remember only a blinding flash, a deafening boom, and a shockwave that threw you across the entire
