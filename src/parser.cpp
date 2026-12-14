@@ -62,6 +62,8 @@ static Action map_action(char *action) {
         return Action::Move;
     if (strcmp(action, "unlock") == 0)
         return Action::Unlock;
+    if (strcmp(action, "terminal") == 0)
+        return Action::UseTerminal;
 
     return Action::Unknown;
 }

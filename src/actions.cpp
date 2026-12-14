@@ -4,6 +4,7 @@
 #include "world.h"
 #include <cstring>
 #include <stdio.h>
+#include <stdlib.h>
 
 enum CommandExecResult {
     EXIT,
@@ -13,6 +14,7 @@ enum CommandExecResult {
 
 static CommandExecResult move(char *target);
 static CommandExecResult unlock(char *target); 
+static CommandExecResult use_terminal();
 static short find_transition(char *target, struct RoomTransition *transition);
 
 
@@ -28,6 +30,9 @@ CommandExecResult actions_execute_command(Command command) {
     }
     if (command.action == Action::Unlock) {
         return unlock(command.target);
+    }
+    if (command.action == Action::UseTerminal) {
+        return use_terminal();
     }
     return CommandExecResult::UNKNOWN_COMMAND;
 }
@@ -72,4 +77,10 @@ static short find_transition(char *target, struct RoomTransition *transition) {
         }
     }
     return 1;
+}
+
+static CommandExecResult use_terminal() {
+    system("bash ./gravity-os/gravity-os.sh");
+
+    return CommandExecResult::RUN;
 }
