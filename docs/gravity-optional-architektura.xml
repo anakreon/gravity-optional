@@ -1,0 +1,104 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="gravity-optional-arch" name="Gravity Optional Architecture">
+    <mxGraphModel dx="1379" dy="970" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1140" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_banner" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#1a1a1a;fontStyle=1;fontSize=17;fontFamily=Helvetica;strokeWidth=2;" value="GRAVITY OPTIONAL&amp;nbsp;" vertex="1">
+          <mxGeometry height="55" width="1320" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="box_main" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;fontSize=13;fontFamily=Helvetica;rounded=1;arcSize=6;" value="ENTRY POINT (main.cpp)" vertex="1">
+          <mxGeometry height="230" width="290" x="40" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="box_main_body" parent="box_main" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;lineHeight=130;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;#include &quot;game.h&quot;&lt;br&gt;&lt;br&gt;int main() {&lt;br&gt;    run_game();&lt;br&gt;    return 0;&lt;br&gt;}&lt;br&gt;&lt;br&gt;// Spusti aplikaci a preda&lt;br&gt;// rizeni herni smycce.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="196" width="290" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="box_game" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontFamily=Helvetica;rounded=1;arcSize=6;" value="GAME LOOP (game.h / game.cpp)" vertex="1">
+          <mxGeometry height="275" width="400" x="490" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="box_game_body" parent="box_game" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;lineHeight=130;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;void run_game();&lt;br&gt;&lt;br&gt;// Hlavni herni smycka (UML):&lt;br&gt;1. state_init() &amp;amp; world_init()&lt;br&gt;2. Vypis T_INTRO a startovni mistnosti&lt;br&gt;3. Process Input: nacteni prikazu hrace&lt;br&gt;4. Command cmd = parse_command(input)&lt;br&gt;5. React: actions_execute_command(cmd)&lt;br&gt;6. Kontrola kysliku (oxygen) a konce hry&lt;br&gt;7. Print Output: vypis pres texts.h&lt;/font&gt;" vertex="1">
+          <mxGeometry height="241" width="400" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="box_parser" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;fontSize=13;fontFamily=Helvetica;rounded=1;arcSize=6;" value="COMMAND SYSTEM (command.h &amp; parser.h/.cpp)" vertex="1">
+          <mxGeometry height="300" width="360" x="1000" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="box_parser_body" parent="box_parser" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;lineHeight=130;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;// command.h&lt;br&gt;enum CommandType {&lt;br&gt;  CMD_JDI, CMD_ROZHLEDNI, CMD_PROZKOUMEJ,&lt;br&gt;  CMD_VEZMI, CMD_INVENTAR, CMD_POUZIJ,&lt;br&gt;  CMD_GRAVITACE, CMD_NASTARTUJ,&lt;br&gt;  CMD_NAPOVEDA, CMD_KONEC&lt;br&gt;};&lt;br&gt;struct Command {&lt;br&gt;  CommandType type; char argument[32];&lt;br&gt;};&lt;br&gt;// parser.h / parser.cpp&lt;br&gt;struct Command parse_command(char *input);&lt;/font&gt;" vertex="1">
+          <mxGeometry height="266" width="360" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="box_actions" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;fontSize=13;fontFamily=Helvetica;rounded=1;arcSize=6;" value="ACTION SYSTEM (actions.h / actions.cpp)" vertex="1">
+          <mxGeometry height="410" width="370" x="10" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="box_actions_body" parent="box_actions" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;lineHeight=130;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;enum CommandExecResult {&lt;br&gt;  EXIT, UNKNOWN_COMMAND, RUN&lt;br&gt;};&lt;br&gt;CommandExecResult&lt;br&gt;  actions_execute_command(struct Command cmd);&lt;br&gt;&lt;br&gt;// Logika hernich akci:&lt;br&gt;- jdi: pohyb, odpocet kysliku, kontrola&lt;br&gt;  smrticich podminek v Laboratori&lt;br&gt;- vezmi: hasicak, boty, kartu, cip, clanek&lt;br&gt;- pouzij: boty, hasicak, kartu (Mostek),&lt;br&gt;  cip (Kokpit), clanek (napajeni konzole)&lt;br&gt;- gravitace vypnout/zapnout (Chodba)&lt;br&gt;- nastartuj: zazeh motoru v Kokpitu -&amp;gt; Vyhra&lt;/font&gt;" vertex="1">
+          <mxGeometry height="376" width="370" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="box_state" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;fontSize=13;fontFamily=Helvetica;rounded=1;arcSize=6;" value="GAME STATE TRACKER (state.h / state.cpp)" vertex="1">
+          <mxGeometry height="395" width="380" x="540" y="447.5" as="geometry" />
+        </mxCell>
+        <mxCell id="box_state_body" parent="box_state" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;lineHeight=130;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;struct WorldState {&lt;br&gt;  bool gravity;            // default: true&lt;br&gt;  bool boots_equipped;     // default: false&lt;br&gt;  bool fire_extinguished;  // default: false&lt;br&gt;  bool mostek_odemceny;    // default: false&lt;br&gt;  bool kokpit_odemceny;    // default: false&lt;br&gt;  bool console_powered;    // default: false&lt;br&gt;  bool strojovna_pruchozi; // !gravity &amp;amp;&amp;amp; boots&lt;br&gt;};&lt;br&gt;struct GameState {&lt;br&gt;  RoomId current_room_id;&lt;br&gt;  struct WorldState world_state;&lt;br&gt;  int oxygen;              // default: 30&lt;br&gt;  const char* inventory[5];&lt;br&gt;};&lt;br&gt;void state_init();&lt;br&gt;struct GameState* state_get_state();&lt;/font&gt;" vertex="1">
+          <mxGeometry height="361" width="380" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="box_world" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#b0e3e6;strokeColor=#0e8088;strokeWidth=2;fontSize=13;fontFamily=Helvetica;rounded=1;arcSize=6;" value="WORLD &amp; MAP (world.h / world.cpp)" vertex="1">
+          <mxGeometry height="395" width="340" x="1040" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="box_world_body" parent="box_world" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;lineHeight=130;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;#define MAX_TRANSITIONS 8&lt;br&gt;enum RoomId {&lt;br&gt;  ROOM_NONE, ROOM_HLAVNI_CHODBA,&lt;br&gt;  ROOM_OSETROVNA, ROOM_SKLAD,&lt;br&gt;  ROOM_LABORATOR, ROOM_MUSTEK,&lt;br&gt;  ROOM_RIDICI_KOKPIT, ROOM_STROJOVNA,&lt;br&gt;  ROOM_COUNT&lt;br&gt;};&lt;br&gt;struct RoomTransition {&lt;br&gt;  RoomId to; const char* name; bool* enabled;&lt;br&gt;};&lt;br&gt;struct Room {&lt;br&gt;  const char* name; const char* description;&lt;br&gt;  struct RoomTransition transitions[8];&lt;br&gt;};&lt;br&gt;void world_init();&lt;br&gt;struct Room* world_get_room(RoomId id);&lt;/font&gt;" vertex="1">
+          <mxGeometry height="361" width="340" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="box_texts" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=34;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;strokeWidth=2;fontSize=13;fontFamily=Helvetica;rounded=1;arcSize=6;" value="NARRATIVE DATA &amp; TEXT CONSTANTS (texts.h)" vertex="1">
+          <mxGeometry height="190" width="1320" x="40" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="box_texts_body" parent="box_texts" style="text;strokeColor=none;fillColor=#ffffff;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;spacingTop=8;spacingBottom=8;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;fontFamily=Courier New;lineHeight=130;" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;#define T_INTRO &quot;Probudis se na studene podlaze Hlavni chodby...&quot;   |  #define T_ROOM_HLAVNI_CHODBA_NAME / _DESC&lt;br&gt;#define T_PROMPT &quot;Co udelas?&quot;   |   #define T_EXIT &quot;Konec hry.&quot;    |  #define T_ROOM_OSETROVNA_NAME / _DESC&lt;br&gt;#define T_UNKNOWN_COMMAND &quot;Tomuhle prikazu nerozumim.&quot;              |  #define T_ROOM_SKLAD_NAME / _DESC&lt;br&gt;#define T_CANT_GO_THERE &quot;Tudy cesta nevede.&quot;                        |  #define T_ROOM_LABORATOR_NAME / _DESC&lt;br&gt;#define T_DOOR_IS_LOCKED &quot;Dvere jsou zamcene.&quot;                      |  #define T_ROOM_MUSTEK_NAME / _DESC&lt;br&gt;#define T_DOOR_IS_UNLOCKED &quot;Dvere se odemkly.&quot;                      |  #define T_ROOM_RIDICI_KOKPIT_NAME / _DESC&lt;br&gt;#define T_WIN / T_GAME_OVER_OXYGEN / T_GAME_OVER_ACID             |  #define T_ROOM_STROJOVNA_NAME / _DESC&lt;/font&gt;" vertex="1">
+          <mxGeometry height="156" width="1320" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_1" edge="1" parent="1" source="box_main_body" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;endArrow=classic;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;exitX=0.999;exitY=0.297;exitDx=0;exitDy=0;exitPerimeter=0;" target="box_game" value="Starts Game Loop">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="340" y="200" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_2" edge="1" parent="1" source="box_game_body" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;endArrow=classic;entryX=0.001;entryY=0.549;entryDx=0;entryDy=0;entryPerimeter=0;" target="box_parser_body" value="Parses Input">
+          <mxGeometry relative="1" x="-0.0693" as="geometry">
+            <Array as="points">
+              <mxPoint x="945" y="220" />
+              <mxPoint x="945" y="285" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_3" edge="1" parent="1" source="box_game" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0.19;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="box_actions" value="Executes Commands">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="410" />
+              <mxPoint x="230" y="410" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;endArrow=classic;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="box_state" value="Reads State / Oxygen">
+          <mxGeometry relative="1" x="0.2333" as="geometry">
+            <mxPoint x="670" y="380" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_5" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" target="box_state" value="Updates &amp; Reads State">
+          <mxGeometry relative="1" x="0.2244" as="geometry">
+            <mxPoint x="380" y="600" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_6" edge="1" parent="1" source="box_state_body" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;startArrow=classic;endArrow=classic;exitX=1.001;exitY=0.38;exitDx=0;exitDy=0;exitPerimeter=0;" target="box_world_body" value="bool* enabled pointers">
+          <mxGeometry relative="1" x="0.0525" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_7" edge="1" parent="1" source="box_actions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0.79;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" target="box_world" value="Validates Exits &amp; Rooms">
+          <mxGeometry relative="1" x="0.2148" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="340" y="862" />
+              <mxPoint x="1170" y="862" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge_8" edge="1" parent="1" source="box_actions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0.35;exitY=1.0;exitDx=0;exitDy=0;entryX=0.1;entryY=0.0;entryDx=0;entryDy=0;" target="box_texts" value="Reads Text Macros">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_9" edge="1" parent="1" source="box_state" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;strokeColor=#333333;fontFamily=Helvetica;fontSize=11;fontStyle=1;labelBackgroundColor=#ffffff;endArrow=classic;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" target="box_texts" value="Prints Messages">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
