@@ -1,0 +1,2 @@
+move heavy door
+quit

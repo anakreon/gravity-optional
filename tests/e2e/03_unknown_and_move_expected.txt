@@ -1,0 +1,14 @@
+
+Welcome to the world of X.
+This is completely not a placeholder text
+
+[Room One] You're in room One, you see 'door on the right' and a 'heavy door' on the left.
+What do you do?
+> - I don't understand.
+
+[Room One] You're in room One, you see 'door on the right' and a 'heavy door' on the left.
+What do you do?
+> 
+[Room Two] You're in room Two, you see 'door on the left' and a steep 'slide' going down toward darkness.
+What do you do?
+> - Bye bye!
