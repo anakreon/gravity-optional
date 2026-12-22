@@ -1,0 +1,3 @@
+invalid command
+move door on the right
+quit

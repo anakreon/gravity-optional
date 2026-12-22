@@ -1,0 +1,14 @@
+
+Welcome to the world of X.
+This is completely not a placeholder text
+
+[Room One] You're in room One, you see 'door on the right' and a 'heavy door' on the left.
+What do you do?
+> The door is unlocked
+
+[Room One] You're in room One, you see 'door on the right' and a 'heavy door' on the left.
+What do you do?
+> 
+[Room Three] You're in room Three, you see a 'heavy door'.
+What do you do?
+> - Bye bye!
